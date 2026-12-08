@@ -76,24 +76,32 @@ How to glue them together without weird popping noises:
 
 ## Project Checklist
 
-### Phase 1: Make a Basic Version Work
+### This Semester
+
+**Phase 1: Make a Basic Version Work**
 - [ ] Set up Python environment for reading, cutting, and playing `.wav` files.
 - [ ] Write a simple script to convert English text into phoneme symbols.
 - [ ] Manually grab/test 10~20 short sound clips and stitch them together using cross-fade (verify no "pop" noises).
 - [ ] Write a basic pitch & loudness detector (measure Hz and volume of each clip).
 
-### Phase 2: Auto-Cut & Big Speeches
+**Phase 2: Auto-Cut & Big Speeches（核心三項）**
 - [ ] Integrate an auto-alignment method (Audio + Text -> millisecond timestamps).
 - [ ] Feed a long-form speech into it and verify all ~44 phonemes get collected into a folder/database.
 - [ ] Build Best Clip Picker: given a target pitch & loudness, pick the closest clip from the database instead of a random one.
+
+---
+
+### Next Semester
+
+**Phase 2.5: Enhancement**
 - [ ] Add basic pitch/volume micro-adjustment after picking.
 
-### Phase 3: Mic mode
+**Phase 3: Mic mode**
 - [ ] Capture live audio from a microphone.
 - [ ] Speech to text + track input's pitch/loudness curve.
 - [ ] Feed that curve directly into the Best Clip Picker and return output.
 
-### Phase 4: Move to the NT98525 Board
+**Phase 4: Move to the NT98525 Board**
 - [ ] Port the Python scripts onto the NT98525 (Ubuntu).
 - [ ] Hook up the board's built-in Audio ADC (mic) and DAC (speaker).
 - [ ] Add the "On-the-fly" feature (upload/record a new voice sample directly and add it to the database).
