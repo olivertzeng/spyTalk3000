@@ -4,6 +4,15 @@ import numpy as np
 import parselmouth as pm
 import pronouncing as pc
 import soundfile as sf
+import torch
+import torchaudio as ta
+
+# NOTE: current imported modules:
+# numpy: alternative to python default lists, great for large datas
+# torch, torchaudio: numpy but in tensors, for AI/neural networks in general
+# soundfile: converts sound files into numpy array datas
+# pronouncing: converts text to phonemes
+# parselmouth: praat in python, for analyzing pitch and amplitude
 
 SECONDS = 0.05
 
@@ -53,7 +62,7 @@ def getPhones(samples):
 			if wordPhones:
 				sentencePhones.extend(wordPhones[0].split())
 			else:
-				print(word, " is not in dictionary")
+				print(word, "is not in dictionary")
 	return sentencePhones
 
 
@@ -82,3 +91,19 @@ outputData, outputSamplerate = mergeCrossfade(
 	*sf.read("assets/samples/spy/Spy_stabtaunt15.wav"),
 	*sf.read("assets/samples/spy/Spy_taunts09.wav"),
 )
+
+getPhones(
+	[
+		"I am going to hack you up like cordwood.",
+		"Just lay your weapons down and walk away.",
+	]
+)
+
+data, samplerate = sf.read("assets/samples/spy/Spy_taunts09.wav", dtype="float32")
+
+waveform = torch.from_numpy(data)
+if waveform.ndim != 1:
+	waveform = waveform.mean(dim=1)
+
+waveform = ta.functional.resample(waveform, orig_freq=samplerate, new_freq=16000)
+print(waveform.shape)
