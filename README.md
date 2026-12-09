@@ -46,10 +46,13 @@ flowchart LR
 * Goal: Turn raw audio/video files into organized sound pieces automatically.
 * Language Priority: English first.
   * Cuts by phonemes(the ~44 basic sounds in English, like `B`, `AH`, `T`) instead of the excessive amount of syllables.
+  * Sub categories for pitches, going up to ~70 types of phonemes
 * Forced Alignment: Give the program an audio file + its script/subtitles. An alignment tool listens to the audio, matches it to the text, and finds the exact millisecond where each sound starts and ends, then cuts it automatically.
 * On-the-fly Sampling: If someone drops a new audio clip without a script, run a simple speech-to-text step first to guess the words, then cut it and add it to the database while running.
 
 ### Part 2: Storing Metadata (The Database)
+> [!NOTE]
+> Will be using [parselmouth](https://parselmouth.readthedocs.io/en/stable/)
 Every cut sound piece is saved with simple tags so we can search it later:
 * Sound label: Which phoneme it is (e.g., `AH`).
 * Pitch: How high or low the voice is (in Hz).
@@ -79,12 +82,12 @@ How to glue them together without weird popping noises:
 ### This Semester
 
 **Phase 1: Make a Basic Version Work**
-- [ ] Set up Python environment for reading, cutting, and playing `.wav` files.
-- [ ] Write a simple script to convert English text into phoneme symbols.
-- [ ] Manually grab/test 10~20 short sound clips and stitch them together using cross-fade (verify no "pop" noises).
-- [ ] Write a basic pitch & loudness detector (measure Hz and volume of each clip).
+- [x] Set up Python environment for reading, cutting, and playing `.wav` files.
+- [x] Write a simple script to convert English text into phoneme symbols.
+- [x] Manually grab/test 10~20 short sound clips and stitch them together using cross-fade (verify no "pop" noises).
+- [x] Write a basic pitch & loudness detector (measure Hz and volume of each clip).
 
-**Phase 2: Auto-Cut & Big Speeches（核心三項）**
+**Phase 2: Auto-Cut & Big Speeches**
 - [ ] Integrate an auto-alignment method (Audio + Text -> millisecond timestamps).
 - [ ] Feed a long-form speech into it and verify all ~44 phonemes get collected into a folder/database.
 - [ ] Build Best Clip Picker: given a target pitch & loudness, pick the closest clip from the database instead of a random one.
